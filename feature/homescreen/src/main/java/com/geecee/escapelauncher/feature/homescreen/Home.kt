@@ -80,6 +80,7 @@ fun HomeScreen(
     val firstTimeHelp by homeViewModel.firstTimeHelp.collectAsState(initial = false)
     val homeAlignment by homeViewModel.homeAlignment.collectAsState(initial = DefaultSettingsUi.HOME_ALIGNMENT)
     val homeVAlignment by homeViewModel.homeVAlignment.collectAsState(initial = DefaultSettingsUi.HOME_V_ALIGNMENT)
+    val homeItemSpacing by homeViewModel.homeItemSpacing.collectAsState(initial = DefaultSettings.HOME_ITEM_SPACING)
     val hapticFeedbackEnabled by homeViewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
     val appUsageList by homeViewModel.appUsageUiList.collectAsState()
     val favoriteApps by homeViewModel.favoriteApps.collectAsState()
@@ -259,6 +260,7 @@ fun HomeScreen(
                         doHapticFeedBack(hapticFeedback = haptics, enabled = hapticFeedbackEnabled)
                     },
                     showScreenTime = showScreenTimeApp,
+                    verticalPadding = homeItemSpacing.dp,
                     modifier = Modifier,
                     alignment = homeAlignment,
                     shadow = showWallpaper,

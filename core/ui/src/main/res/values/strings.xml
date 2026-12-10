@@ -99,6 +99,7 @@
     <string name="other">Other</string>
     <string name="general">General</string>
     <string name="reset_to_default">Reset to default</string>
+    <string name="home_item_spacing">App spacing</string>
     <string name="remove">Remove</string>
     <string name="twelve_hour_clock_setting">12 Hour Clock</string>
     <string name="hide_screen_time_page">Hide screen time page</string>

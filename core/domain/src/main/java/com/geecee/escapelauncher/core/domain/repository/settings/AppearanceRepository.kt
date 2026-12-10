@@ -11,6 +11,9 @@ interface AppearanceRepository {
     suspend fun setHomeVAlignment(alignment: String)
     val homeAlignment: Flow<String>
     suspend fun setHomeAlignment(alignment: String)
+    /** Vertical padding in dp above and below each app on the home screen */
+    val homeItemSpacing: Flow<Float>
+    suspend fun setHomeItemSpacing(spacing: Float)
     val appsAlignment: Flow<String>
     suspend fun setAppsAlignment(alignment: String)
     val showStatusBar: Flow<Boolean>

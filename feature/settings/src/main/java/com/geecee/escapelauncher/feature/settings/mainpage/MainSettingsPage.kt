@@ -37,6 +37,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.common.configureStatusBar
 import com.geecee.escapelauncher.core.navigation.AppNavKey
 import com.geecee.escapelauncher.core.ui.R
@@ -48,6 +49,7 @@ import com.geecee.escapelauncher.core.ui.composables.NotificationPermission
 import com.geecee.escapelauncher.core.ui.composables.SettingsNavigationItem
 import com.geecee.escapelauncher.core.ui.composables.SettingsSingleChoiceSegmentedButtons
 import com.geecee.escapelauncher.core.ui.composables.SettingsSmallSpacer
+import com.geecee.escapelauncher.core.ui.composables.SettingsSlider
 import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
 import com.geecee.escapelauncher.core.ui.composables.SettingsSwitch
 import com.geecee.escapelauncher.core.ui.utils.rememberLocationPermissionController
@@ -74,6 +76,7 @@ fun MainSettingsPage(
 
     val installedApps by mainSettingsPageViewModel.installedApps.collectAsState()
     val uiState by mainSettingsPageViewModel.uiState.collectAsState()
+    val homeItemSpacing by mainSettingsPageViewModel.homeItemSpacing.collectAsState(initial = DefaultSettings.HOME_ITEM_SPACING)
     var showWeatherAppPicker by remember { mutableStateOf(false) }
     val locationPermissionController = rememberLocationPermissionController()
     val notificationPermissionController = rememberNotificationPermissionController()
@@ -298,6 +301,24 @@ fun MainSettingsPage(
                     isTopOfGroup = true,
                     isBottomOfGroup = true,
                     onClick = { onNavigate(AppNavKey.Settings.Widget) })
+            }
+
+            item(key = "home_item_spacing_spacer") {
+                SettingsSmallSpacer()
+            }
+
+            item(key = "home_item_spacing") {
+                SettingsSlider(
+                    label = stringResource(id = R.string.home_item_spacing),
+                    value = homeItemSpacing,
+                    onValueChange = { mainSettingsPageViewModel.setHomeItemSpacing(it) },
+                    valueRange = 2f..20f,
+                    steps = 17,
+                    onReset = { mainSettingsPageViewModel.setHomeItemSpacing(DefaultSettings.HOME_ITEM_SPACING) },
+                    resetButtonContentDescription = stringResource(R.string.reset_to_default),
+                    isTopOfGroup = true,
+                    isBottomOfGroup = true
+                )
             }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

@@ -20,6 +20,7 @@ object DefaultSettings {
     const val FIRST_TIME_HELP = true
     const val HOME_V_ALIGNMENT = "Center"
     const val HOME_ALIGNMENT = "Left"
+    const val HOME_ITEM_SPACING = 15f
 
     // Alignment Indices
     const val ALIGNMENT_LEFT_INDEX = 0

@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.ui.utils.escapeShadow
 
@@ -33,7 +34,8 @@ fun HomeScreenItem(
     color: Color = MaterialTheme.colorScheme.primary,
     screenTimeColor: Color = MaterialTheme.colorScheme.secondary,
     screenTimeAlpha: Float = 0.5f,
-    shadow: Boolean = false
+    shadow: Boolean = false,
+    verticalPadding: Dp = 15.dp
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = when (alignment) {
@@ -50,7 +52,7 @@ fun HomeScreenItem(
         // App name text with click and long click handlers
         Text(
             appName,
-            modifier = Modifier.padding(vertical = 15.dp),
+            modifier = Modifier.padding(vertical = verticalPadding),
             color = color,
             style = MaterialTheme.typography.bodyMedium.copy(
                 shadow = escapeShadow(
@@ -65,7 +67,7 @@ fun HomeScreenItem(
             Text(
                 screenTime,
                 modifier = Modifier
-                    .padding(vertical = 15.dp, horizontal = 5.dp)
+                    .padding(vertical = verticalPadding, horizontal = 5.dp)
                     .alpha(screenTimeAlpha),
                 color = screenTimeColor,
                 style = MaterialTheme.typography.bodyMedium.copy(

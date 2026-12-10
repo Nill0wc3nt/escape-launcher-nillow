@@ -279,4 +279,12 @@ class MainSettingsPageViewModel @Inject constructor(
     }
 
     val installedApps = appsRepository.mainUserApps
+
+    val homeItemSpacing = appearanceRepository.homeItemSpacing
+
+    fun setHomeItemSpacing(value: Float) {
+        viewModelScope.launch {
+            appearanceRepository.setHomeItemSpacing(value)
+        }
+    }
 }

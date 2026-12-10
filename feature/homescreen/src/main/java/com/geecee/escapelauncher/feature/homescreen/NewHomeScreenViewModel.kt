@@ -70,6 +70,7 @@ class NewHomeScreenViewModel @Inject constructor(
     val firstTimeHelp = onboardingRepository.firstTimeHelp
     val hapticFeedBackEnabled = launcherBehaviorRepository.hapticFeedBackEnabled
     val showWallpaper = appearanceRepository.showWallpaper
+    val homeItemSpacing = appearanceRepository.homeItemSpacing
 
     val homeAlignment = appearanceRepository.homeAlignment.map { alignment ->
         when (alignment) {

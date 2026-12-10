@@ -29,6 +29,10 @@ class AppearanceRepositoryImpl @Inject constructor(
     override suspend fun setHomeAlignment(alignment: String) {
         dataStore.edit { it[PreferencesKeys.HOME_ALIGNMENT] = alignment }
     }
+    override val homeItemSpacing: Flow<Float> = dataStore.data.map { it[PreferencesKeys.HOME_ITEM_SPACING] ?: DefaultSettings.HOME_ITEM_SPACING }
+    override suspend fun setHomeItemSpacing(spacing: Float) {
+        dataStore.edit { it[PreferencesKeys.HOME_ITEM_SPACING] = spacing }
+    }
     override val appsAlignment: Flow<String> = dataStore.data.map { it[PreferencesKeys.APPS_ALIGNMENT] ?: DefaultSettings.APPS_ALIGNMENT }
     override suspend fun setAppsAlignment(alignment: String) {
         dataStore.edit { it[PreferencesKeys.APPS_ALIGNMENT] = alignment }
