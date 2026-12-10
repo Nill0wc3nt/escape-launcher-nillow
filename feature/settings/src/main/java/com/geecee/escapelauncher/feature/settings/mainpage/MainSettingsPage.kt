@@ -243,52 +243,50 @@ fun MainSettingsPage(
                 SettingsSmallSpacer()
             }
 
-            if (!mainSettingsPageViewModel.appConfiguration.isFoss) {
-                item(key = "weather") {
-                    AnimatedVisibility(
-                        isLocationGranted, enter = fadeIn(), exit = fadeOut()
-                    ) {
-                        Column {
-                            SettingsSwitch(
-                                label = stringResource(id = R.string.show_weather),
-                                checked = uiState.showWeather,
-                                isTopOfGroup = true,
-                                onCheckedChange = {
-                                    mainSettingsPageViewModel.setShowWeather(it)
-                                })
-
-                            SettingsSwitch(
-                                label = stringResource(id = R.string.use_farenhight),
-                                checked = uiState.useFahrenheit,
-                                onCheckedChange = {
-                                    mainSettingsPageViewModel.setUseFahrenheit(it)
-                                })
-
-                            SettingsNavigationItem(
-                                label = stringResource(id = R.string.choose_weather_app),
-                                false,
-                                isBottomOfGroup = true,
-                                onClick = { showWeatherAppPicker = true })
-                        }
-                    }
-                }
-
-                item(key = "grant_location_permission") {
-                    if (!isLocationGranted) {
-                        SettingsNavigationItem(
-                            label = stringResource(R.string.grant_location_permission),
-                            diagonalArrow = true,
+            item(key = "weather") {
+                AnimatedVisibility(
+                    isLocationGranted, enter = fadeIn(), exit = fadeOut()
+                ) {
+                    Column {
+                        SettingsSwitch(
+                            label = stringResource(id = R.string.show_weather),
+                            checked = uiState.showWeather,
                             isTopOfGroup = true,
-                            isBottomOfGroup = true,
-                            onClick = {
-                                locationPermissionController.requestOrOpenSettings()
+                            onCheckedChange = {
+                                mainSettingsPageViewModel.setShowWeather(it)
                             })
+
+                        SettingsSwitch(
+                            label = stringResource(id = R.string.use_farenhight),
+                            checked = uiState.useFahrenheit,
+                            onCheckedChange = {
+                                mainSettingsPageViewModel.setUseFahrenheit(it)
+                            })
+
+                        SettingsNavigationItem(
+                            label = stringResource(id = R.string.choose_weather_app),
+                            false,
+                            isBottomOfGroup = true,
+                            onClick = { showWeatherAppPicker = true })
                     }
                 }
+            }
 
-                item(key = "weather_group_spacer") {
-                    SettingsSmallSpacer()
+            item(key = "grant_location_permission") {
+                if (!isLocationGranted) {
+                    SettingsNavigationItem(
+                        label = stringResource(R.string.grant_location_permission),
+                        diagonalArrow = true,
+                        isTopOfGroup = true,
+                        isBottomOfGroup = true,
+                        onClick = {
+                            locationPermissionController.requestOrOpenSettings()
+                        })
                 }
+            }
+
+            item(key = "weather_group_spacer") {
+                SettingsSmallSpacer()
             }
 
             item(key = "widget") {

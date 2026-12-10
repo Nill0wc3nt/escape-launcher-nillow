@@ -64,7 +64,7 @@ fun HomeWeatherImpl(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    if (showWeather && !weatherViewModel.isFoss && hasLocationPermission) {
+    if (showWeather && hasLocationPermission) {
         AnimatedVisibility(
             weatherViewModel.weatherText.value != "",
             enter = fadeIn(),
