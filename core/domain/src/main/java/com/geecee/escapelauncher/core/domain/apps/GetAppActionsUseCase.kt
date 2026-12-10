@@ -9,6 +9,7 @@ sealed class AppActionType {
     object Uninstall : AppActionType()
     data class ToggleFavorite(val isFavorite: Boolean) : AppActionType()
     object Hide : AppActionType()
+    object Rename : AppActionType()
     object AppInfo : AppActionType()
     object AddChallenge : AppActionType()
 }
@@ -27,6 +28,7 @@ class GetAppActionsUseCase @Inject constructor(
             buildList {
                 add(AppActionType.Uninstall)
                 add(AppActionType.ToggleFavorite(isFavorite))
+                add(AppActionType.Rename)
                 add(AppActionType.Hide)
                 add(AppActionType.AppInfo)
                 if (!hasChallenge) {

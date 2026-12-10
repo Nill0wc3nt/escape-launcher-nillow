@@ -55,9 +55,10 @@ internal fun sortAppsByRelevance(apps: List<InstalledApp>, query: String): List<
     return apps
         .map { app ->
             val normalizedName = normalizeForSearch(app.displayName)
+            val normalizedOriginal = normalizeForSearch(app.originalName)
             val rank = when {
-                normalizedName.startsWith(normalizedQuery) -> 0
-                normalizedName.contains(normalizedQuery) -> 1
+                normalizedName.startsWith(normalizedQuery) || normalizedOriginal.startsWith(normalizedQuery) -> 0
+                normalizedName.contains(normalizedQuery) || normalizedOriginal.contains(normalizedQuery) -> 1
                 else -> 2
             }
             Triple(app, rank, normalizedName)

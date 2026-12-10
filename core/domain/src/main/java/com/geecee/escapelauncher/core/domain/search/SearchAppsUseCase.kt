@@ -29,7 +29,7 @@ class SearchAppsUseCase @Inject constructor(
             } else {
                 allApps.filter { app ->
                     val isHidden = hiddenSet.contains(app.packageName)
-                    val matchesQuery = fuzzyMatch(app.displayName, query)
+                    val matchesQuery = fuzzyMatch(app.displayName, query) || fuzzyMatch(app.originalName, query)
                     matchesQuery && (!isHidden || showHidden)
                 }
             }

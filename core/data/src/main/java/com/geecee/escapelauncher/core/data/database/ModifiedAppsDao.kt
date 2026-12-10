@@ -46,6 +46,9 @@ interface ModifiedAppsDao {
         }
     }
 
+    @Query("SELECT * FROM modifiedApps WHERE displayName IS NOT NULL")
+    fun getRenamedAppsFlow(): kotlinx.coroutines.flow.Flow<List<ModifiedAppEntity>>
+
     @Transaction
     suspend fun clearDisplayName(packageId: String) {
         setDisplayName(packageId, null)

@@ -53,6 +53,7 @@ import com.geecee.escapelauncher.screens.HomeWeatherImpl
 import com.geecee.escapelauncher.screens.HomeWidgetSlot
 import com.geecee.escapelauncher.screens.OpenChallengeOverlay
 import com.geecee.escapelauncher.screens.ParentBottomSheetOverlay
+import com.geecee.escapelauncher.screens.RenameAppDialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -104,6 +105,7 @@ fun MainPagerScreen(
     val bottomSheetApp by bottomSheetViewModel.bottomSheetApp.collectAsState()
     val bottomSheetActions by bottomSheetViewModel.bottomSheetActions.collectAsState()
     val bottomSheetShortcutActions by bottomSheetViewModel.shortcutActions.collectAsState()
+    val renameApp by bottomSheetViewModel.renameApp.collectAsState()
     val openChallengeVisible by appLaunchViewModel.showOpenChallenge
 
     val interactionSource = remember { MutableInteractionSource() }
@@ -300,6 +302,13 @@ fun MainPagerScreen(
         actions = bottomSheetActions,
         shortcutActions = bottomSheetShortcutActions,
         onDismiss = { bottomSheetViewModel.dismiss() })
+
+    renameApp?.let { app ->
+        RenameAppDialog(
+            app = app,
+            onSave = { alias -> bottomSheetViewModel.saveAlias(app, alias) },
+            onDismiss = { bottomSheetViewModel.dismissRename() })
+    }
 
     // Open Challenge
     OpenChallengeOverlay(hapticFeedbackEnabled = hapticFeedbackEnabled, onChallengeOpened = {

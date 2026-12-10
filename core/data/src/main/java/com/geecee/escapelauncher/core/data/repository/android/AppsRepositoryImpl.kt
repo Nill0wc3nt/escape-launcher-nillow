@@ -8,6 +8,7 @@ import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import android.util.Log
+import com.geecee.escapelauncher.core.data.database.ModifiedAppsDao
 import com.geecee.escapelauncher.core.di.ApplicationScope
 import com.geecee.escapelauncher.core.domain.repository.android.AppsRepository
 import com.geecee.escapelauncher.core.model.AppShortcut
@@ -22,7 +23,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -33,13 +34,28 @@ import kotlin.time.Duration.Companion.milliseconds
 @Singleton
 class AppsRepositoryImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
-    @ApplicationScope scope: CoroutineScope
+    @ApplicationScope scope: CoroutineScope,
+    modifiedAppsDao: ModifiedAppsDao
 ) : AppsRepository {
     private val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
     private val userManager = context.getSystemService(Context.USER_SERVICE) as UserManager
 
-    private val _installedApps = MutableStateFlow<List<InstalledApp>>(emptyList())
-    override val installedApps: StateFlow<List<InstalledApp>> = _installedApps.asStateFlow()
+    // Apps as the system reports them; user aliases are applied on top in installedApps
+    private val systemApps = MutableStateFlow<List<InstalledApp>>(emptyList())
+    override val installedApps: StateFlow<List<InstalledApp>> = combine(
+        systemApps,
+        modifiedAppsDao.getRenamedAppsFlow()
+    ) { apps, renamed ->
+        val aliases = renamed.associate { it.packageId to it.displayName }
+        apps.map { app ->
+            val alias = aliases[app.packageName]?.takeIf { it.isNotBlank() }
+            if (alias != null) app.copy(displayName = alias) else app
+        }.sortedBy { it.displayName.lowercase() }
+    }.stateIn(
+        scope = scope,
+        started = SharingStarted.Eagerly,
+        initialValue = emptyList()
+    )
     override val mainUserApps: StateFlow<List<InstalledApp>> = installedApps
         .map { apps ->
             apps.filter { it.user == Process.myUserHandle() }
@@ -104,9 +120,8 @@ class AppsRepositoryImpl @Inject constructor(
             }
         }
 
-        _installedApps.value = allApps
+        systemApps.value = allApps
             .distinctBy { it.packageName + it.user.toString() }
-            .sortedBy { it.displayName.lowercase() }
     }
 
     /**
@@ -117,7 +132,7 @@ class AppsRepositoryImpl @Inject constructor(
      */
     override fun getAppNameFromPackageName(packageName: String): String {
         // Check current installed apps first
-        _installedApps.value.find { it.packageName == packageName }?.let {
+        installedApps.value.find { it.packageName == packageName }?.let {
             return it.displayName
         }
         return "null"
@@ -131,7 +146,7 @@ class AppsRepositoryImpl @Inject constructor(
      */
     override fun getInstalledAppFromPackageName(packageName: String): InstalledApp? {
         // Check current installed apps first
-        _installedApps.value.find { it.packageName == packageName }?.let {
+        installedApps.value.find { it.packageName == packageName }?.let {
             return it
         }
         return null

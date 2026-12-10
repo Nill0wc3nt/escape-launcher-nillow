@@ -53,6 +53,26 @@ class AppOptionsBottomSheetViewModel @Inject constructor(
         _showBottomSheet.value = false
     }
 
+    private val _renameApp = MutableStateFlow<InstalledApp?>(null)
+    val renameApp: StateFlow<InstalledApp?> = _renameApp.asStateFlow()
+
+    fun dismissRename() {
+        _renameApp.value = null
+    }
+
+    /** Saves [alias] for [app]; an empty alias or the system name removes it */
+    fun saveAlias(app: InstalledApp, alias: String) {
+        val trimmed = alias.trim()
+        viewModelScope.launch {
+            if (trimmed.isEmpty() || trimmed == app.originalName) {
+                modifiedAppsRepository.clearDisplayName(app.packageName)
+            } else {
+                modifiedAppsRepository.setDisplayName(app.packageName, trimmed)
+            }
+        }
+        dismissRename()
+    }
+
     val bottomSheetActions: StateFlow<List<AppAction>> = _bottomSheetApp.flatMapLatest { app ->
         if (app == null) flowOf(emptyList())
         else getAppActionsUseCase(app.packageName).map { actionTypes ->
@@ -78,6 +98,14 @@ class AppOptionsBottomSheetViewModel @Inject constructor(
                                 }
                                 dismiss()
                             }
+                        }
+                    )
+                    AppActionType.Rename -> AppAction(
+                        labelRes = R.string.rename,
+                        isVisible = { it.isMainUserApp() },
+                        onClick = { clickedApp ->
+                            _renameApp.value = clickedApp
+                            dismiss()
                         }
                     )
                     AppActionType.Hide -> AppAction(
